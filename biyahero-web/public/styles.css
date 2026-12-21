@@ -100,7 +100,7 @@ kbd {
 }
 .nav.is-scrolled { border-color: var(--line); box-shadow: 0 4px 20px -14px rgba(15, 23, 42, .3); }
 .nav__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+.brand { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
 .brand--light { color: var(--white); }
 .nav__links { display: flex; align-items: center; gap: 4px; }
 .nav__links a:not(.btn) {
@@ -430,3 +430,8 @@ input[type="range"] { width: 100%; accent-color: var(--primary); height: 28px; c
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 .section--dark kbd { background: var(--accent); color: var(--ink); }
+
+/* wordmark: "bya" in ink, "HERO" in brand green (amber on dark) */
+.brand b { font-weight: 800; color: var(--primary); }
+.brand--light b { color: var(--accent); }
+.brand img { object-fit: contain; }
