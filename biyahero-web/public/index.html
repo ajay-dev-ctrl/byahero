@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>byaHERO: Fair tricycle rides in Tuguegarao City</title>
+  <meta name="description" content="byaHERO is an offline-first tricycle booking system for Tuguegarao City. Fares follow the City Fare Matrix, and anyone can book: by app, at a partner sari-sari store, or by SMS on a keypad phone.">
+  <meta name="theme-color" content="#0E7C66">
+  <meta property="og:title" content="byaHERO: Fair tricycle rides in Tuguegarao City">
+  <meta property="og:description" content="Offline-first, store-based tricycle booking with fares capped by the City Fare Matrix.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/screens/C2_Home.svg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="top">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top" aria-label="byaHERO home">
+      <img src="/favicon.svg" alt="" width="32" height="32">
+      <span>byaHERO</span>
+    </a>
+    <button class="nav__toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav-links" class="nav__links" aria-label="Main">
+      <a href="#problem">Why byaHERO</a>
+      <a href="#roles">Who it's for</a>
+      <a href="#walkthrough">How it works</a>
+      <a href="#fares">Fares</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn--sm btn--primary" href="#walkthrough">See the app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">Tricycle booking for Tuguegarao City</span>
+        <h1>Fair tricycle rides for <em>everyone</em>, even without a smartphone.</h1>
+        <p class="lead">byaHERO lets commuters book a tricycle with a fare capped by the City Fare Matrix. Book in the app, at a partner sari-sari store, or let your driver accept by SMS on a basic keypad phone. It keeps working when the signal drops.</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#walkthrough">Explore the screens</a>
+          <a class="btn btn--ghost" href="#how">How booking works</a>
+        </div>
+        <ul class="hero__facts">
+          <li><strong>4</strong> ways in: app, store, SMS, admin</li>
+          <li><strong>3</strong> ride types with bounded fares</li>
+          <li><strong>0</strong> data needed for drivers</li>
+        </ul>
+      </div>
+      <div class="hero__art" aria-hidden="true">
+        <img class="phone phone--back phone--left" src="/screens/C3_Fare_and_ride_type.svg" alt="" width="360" height="780">
+        <img class="phone phone--front" src="/screens/C2_Home.svg" alt="" width="360" height="780">
+        <img class="phone phone--back phone--right" src="/screens/C5_Ride_in_progress.svg" alt="" width="360" height="780">
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section" id="problem">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Why byaHERO</span>
+        <h2>Tricycle rides are part of daily life. The fare shouldn't be a guess.</h2>
+        <p>Most ride-hailing apps assume every rider and driver has a smartphone, mobile data and a strong signal. In Tuguegarao that leaves out many of the people who ride and drive tricycles every day.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="problem">
+          <div class="problem__icon problem__icon--danger" aria-hidden="true">₱</div>
+          <h3>Unclear, inconsistent fares</h3>
+          <p>Commuters often don't know the official fare and pay whatever is asked. byaHERO shows the fare from the City Fare Matrix before the ride, and no driver can charge above the cap.</p>
+        </article>
+        <article class="problem">
+          <div class="problem__icon problem__icon--accent" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9q9-8 18 0"/><path d="M7 13q5-4 10 0"/><circle cx="12" cy="17" r="1" fill="currentColor"/><path d="M3 3l18 18"/></svg>
+          </div>
+          <h3>Weak signal and no data</h3>
+          <p>byaHERO is offline-first. Bookings are saved on the device and sync when a connection returns, and drivers receive bookings as plain SMS.</p>
+        </article>
+        <article class="problem">
+          <div class="problem__icon problem__icon--info" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 9h18l-2-5H5z"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
+          </div>
+          <h3>Not everyone has a smartphone</h3>
+          <p>Seniors, students and walk-in commuters can book at a nearby partner sari-sari store. The storekeeper books for them in under a minute.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section class="section section--tint" id="roles">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Who it's for</span>
+        <h2>One system, four ways in</h2>
+        <p>Every booking, whether from the app or a store counter, ends up in the same trip record, which the Tricycle Regulation Unit can review.</p>
+      </div>
+      <div class="grid grid--4">
+        <a class="role" href="#walkthrough" data-goto="commuter">
+          <span class="role__tag role__tag--primary">Commuter app</span>
+          <h3>Commuters</h3>
+          <p>Sign in with your mobile number, see the fare first, pick a ride type and track your driver.</p>
+          <span class="role__more">7 screens →</span>
+        </a>
+        <a class="role" href="#walkthrough" data-goto="store">
+          <span class="role__tag role__tag--info">Store terminal</span>
+          <h3>Sari-sari stores</h3>
+          <p>Partner stores book rides for walk-in commuters and keep a trip log that works offline.</p>
+          <span class="role__more">2 screens →</span>
+        </a>
+        <a class="role" href="#walkthrough" data-goto="driver">
+          <span class="role__tag role__tag--accent">Keypad phone</span>
+          <h3>Drivers</h3>
+          <p>Drivers get each booking as an SMS and reply 1 to accept or 2 to decline. No app or data needed.</p>
+          <span class="role__more">1 screen →</span>
+        </a>
+        <a class="role" href="#walkthrough" data-goto="admin">
+          <span class="role__tag role__tag--ink">Web dashboard</span>
+          <h3>TRU admin</h3>
+          <p>The Tricycle Regulation Unit monitors trips, drivers, partner stores, fares and complaints.</p>
+          <span class="role__more">1 screen →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WALKTHROUGH -->
+  <section class="section" id="walkthrough">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">How it works</span>
+        <h2>Walk through every screen</h2>
+        <p>Choose a role, then step through its screens. Select a screen to view it full size.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Roles">
+        <button class="tab" role="tab" id="tab-commuter" aria-controls="panel-commuter" aria-selected="true" data-role="commuter">Commuter app</button>
+        <button class="tab" role="tab" id="tab-store" aria-controls="panel-store" aria-selected="false" data-role="store" tabindex="-1">Store terminal</button>
+        <button class="tab" role="tab" id="tab-driver" aria-controls="panel-driver" aria-selected="false" data-role="driver" tabindex="-1">Driver</button>
+        <button class="tab" role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="false" data-role="admin" tabindex="-1">TRU admin</button>
+      </div>
+
+      <!-- Commuter -->
+      <div class="panel" role="tabpanel" id="panel-commuter" aria-labelledby="tab-commuter" data-role="commuter">
+        <ol class="steps">
+          <li class="step">
+            <button class="step__btn" aria-expanded="true"><span class="step__code">C1</span>Welcome and sign in</button>
+            <div class="step__body">
+              <figure class="step__shot"><img src="/screens/C1_Welcome_and_sign_in.svg" alt="Sign-in screen with a mobile number field and a Send code button" width="360" height="780" loading="lazy"></figure>
+              <div class="step__text">
+                <h3>Sign in with just a mobile number</h3>
+                <p>There's no password to remember. The commuter enters their mobile number and byaHERO sends a one-time code by SMS.</p>
+                <ul>
+                  <li><strong>Fares follow the City Fare Matrix:</strong> the promise appears before anyone signs in.</li>
+                  <li><strong>No smartphone?</strong> A "Find a partner store" link points to the nearest sari-sari store that can book for you.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <button class="step__btn" aria-expanded="false"><span class="step__code">C2</span>Home</button>
+            <div class="step__body">
+              <figure class="step__shot"><img src="/screens/C2_Home.svg" alt="Home screen with a map, a Where are you going search card and quick actions" width="360" height="780" loading="lazy"></figure>
+              <div class="step__text">
+                <h3>Say where you're going</h3>
+                <p>The home screen centres on one question: <em>Where are you going?</em> Search for a barangay or landmark, or tap a recent destination such as Centro 10 or Carig Sur.</p>
+                <ul>
+                  <li><strong>Offline banner:</strong> when there's no signal, a banner says bookings will sync once you're back online, and the app keeps working.</li>
+                  <li><strong>Fare check:</strong> look up the official fare without booking.</li>
+                  <li><strong>Ask Assist:</strong> open the help chatbot.</li>
+                  <li><strong>Emergency:</strong> one tap to reach help.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <button class="step__btn" aria-expanded="false"><span class="step__code">C3</span>Fare and ride type</button>
+            <div class="step__body">
+              <figure class="step__shot"><img src="/screens/C3_Fare_and_ride_type.svg" alt="Confirm your ride screen with three ride types and their fares" width="360" height="780" loading="lazy"></figure>
+              <div class="step__text">
+                <h3>See the fare before you ride</h3>
+                <p>byaHERO shows the pickup, the drop-off and the distance, then the fare for each of three ride types:</p>
+                <ul>
+                  <li><strong>Regular (shared):</strong> you pay per passenger at the matrix rate and may share the tricycle.</li>
+                  <li><strong>Full capacity:</strong> book all 5 seats (5 × the regular fare) so no other passengers are picked up.</li>
+                  <li><strong>Special trip:</strong> agree on a fare with the driver, within a minimum and maximum set by the city.</li>
+                </ul>
+                <p class="note">Bounded fare: drivers cannot charge above the cap.</p>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <button class="step__btn" aria-expanded="false"><span class="step__code">C4</span>Fare negotiation</button>
+            <div class="step__body">
+              <figure class="step__shot"><img src="/screens/C4_Fare_negotiation.svg" alt="Special trip offer screen with a slider between the minimum and maximum fare and driver responses" width="360" height="780" loading="lazy"></figure>
+              <div class="step__text">
+                <h3>Negotiate, but only within the allowed range</h3>
+                <p>For a special trip the commuter sets an offer on a slider. The slider can't go below the minimum or above the maximum in the City Fare Matrix.</p>
+                <ul>
+                  <li>Nearby drivers can <strong>accept</strong> the offer or send a <strong>counter-offer</strong>, which also stays within the range.</li>
+                  <li>Each response shows the driver's name and <strong>body number</strong>, so you know exactly who you're booking.</li>
+                  <li>Tap <strong>Book</strong> or <strong>Accept</strong> to lock in the fare before pickup.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <button class="step__btn" aria-expanded="false"><span class="step__code">C5</span>Ride in progress</button>
+            <div class="step__body">
+              <figure class="step__shot"><img src="/screens/C5_Ride_in_progress.svg" alt="Ride in progress screen showing the driver, agreed fare, trip code and an Emergency button" width="360" height="780" loading="lazy"></figure>
+              <div class="step__text">
+                <h3>Know who's driving and what you'll pay</h3>
+                <p>Once booked, the commuter sees the driver's ETA, name, body number and TRU registration, along with the ride type and the <strong>agreed fare</strong>.</p>
+                <ul>
+                  <li><strong>Trip code</strong> (for example, BH-24-0917): share it with family so they know which tricycle you're in.</li>
+                  <li><strong>Message:</strong> contact the driver.</li>
+                  <li><strong>Emergency:</strong> always one tap away during the ride.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <button class="step__btn" aria-expanded="false"><span class="step__code">C6</span>Assist chatbot</button>
+            <div class="step__body">
+              <figure class="step__shot"><img src="/screens/C6_Assist_chatbot.svg" alt="byaHERO Assist chat answering fare questions and listing emergency contacts" width="360" height="780" loading="lazy"></figure>
+              <div class="step__text">
+                <h3>Answers about fares and safety, even offline</h3>
+                <p>byaHERO Assist is a built-in helper that <strong>works offline</strong>. Ask in plain language:</p>
+                <ul>
+                  <li>"How much from Ugac Sur to Centro 10?" It answers with the matrix fare, distance and full-capacity price.</li>
+                  <li>"What if the driver asks for more?" It explains that fares above the cap aren't allowed and how to report the body number to the TRU.</li>
+                  <li>"Emergency hotlines": PNP, BFP and the TRU hotline in one card.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <button class="step__btn" aria-expanded="false"><span class="step__code">C7</span>Trip history</button>
+            <div class="step__body">
+              <figure class="step__shot"><img src="/screens/C7_Trip_history.svg" alt="My trips list showing date, route, ride type and fare for each trip" width="360" height="780" loading="lazy"></figure>
+              <div class="step__text">
+                <h3>A record of every trip</h3>
+                <p>My trips lists each ride with the date, route, ride type and fare paid. Trips booked at a partner store appear too, labelled <strong>store booking</strong>.</p>
+                <p>This history makes it easy to check what you paid and to back up a complaint if a driver overcharged.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Store -->
+      <div class="panel" role="tabpanel" id="panel-store" aria-labelledby="tab-store" data-role="store">
+        <ol class="steps">
+          <li class="step">
+            <button class="step__btn" aria-expanded="true"><span class="step__code">S1</span>Book for a walk-in commuter</button>
+            <div class="step__body">
+              <figure class="step__shot"><img src="/screens/S1_Book_for_walk-in.svg" alt="Store terminal booking form with destination, passengers, computed fare and a driver roster" width="360" height="780" loading="lazy"></figure>
+              <div class="step__text">
+                <h3>The sari-sari store becomes a booking counter</h3>
+                <p>A commuter without a smartphone walks into a partner store. The storekeeper books for them:</p>
+                <ul>
+                  <li>Enter the <strong>destination</strong> and the commuter's name (optional).</li>
+                  <li>Set the number of <strong>passengers</strong>. The <strong>fare is calculated automatically</strong> (for example, 2 × ₱33 = ₱66).</li>
+                  <li>Pick a driver from the <strong>store's roster</strong>, which shows who is available, who uses a keypad phone or a smartphone, and who is already on a trip.</li>
+                  <li>Tap <strong>Send booking by SMS</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <button class="step__btn" aria-expanded="false"><span class="step__code">S2</span>Store trip log (offline queue)</button>
+            <div class="step__body">
+              <figure class="step__shot"><img src="/screens/S2_Store_trip_log.svg" alt="Store trip log with queued and completed trips and an offline banner" width="360" height="780" loading="lazy"></figure>
+              <div class="step__text">
+                <h3>Nothing is lost when the signal drops</h3>
+                <p>Each store booking goes into the store's trip log. When the store is offline, new trips are marked <strong>Queued</strong> and sync to the server once the connection returns. Synced trips show as <strong>Completed</strong>.</p>
+                <p>The log also shows a running count of bookings for the day, which is useful for the store and for TRU reports.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Driver -->
+      <div class="panel" role="tabpanel" id="panel-driver" aria-labelledby="tab-driver" data-role="driver">
+        <ol class="steps">
+          <li class="step">
+            <button class="step__btn" aria-expanded="true"><span class="step__code">D1</span>Booking by SMS</button>
+            <div class="step__body">
+              <figure class="step__shot step__shot--keypad"><img src="/screens/D1_Driver_booking_SMS.svg" alt="Keypad phone showing a byaHERO booking SMS with reply 1 to accept or 2 to decline" width="260" height="520" loading="lazy"></figure>
+              <div class="step__text">
+                <h3>Works on any phone. No app, no data.</h3>
+                <p>Drivers don't need a smartphone. Each booking arrives as an ordinary text message with everything they need:</p>
+                <ul>
+                  <li><strong>Pickup:</strong> the store or location, plus the number of passengers.</li>
+                  <li><strong>Destination</strong> and the <strong>fare</strong>, already calculated from the matrix.</li>
+                  <li>A <strong>trip code</strong> that matches the commuter's record.</li>
+                </ul>
+                <p>The driver replies <kbd>1</kbd> to accept or <kbd>2</kbd> to decline, and the reply updates the booking for the store or commuter.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <!-- Admin -->
+      <div class="panel" role="tabpanel" id="panel-admin" aria-labelledby="tab-admin" data-role="admin">
+        <ol class="steps">
+          <li class="step">
+            <button class="step__btn" aria-expanded="true"><span class="step__code">A1</span>TRU admin dashboard</button>
+            <div class="step__body step__body--wide">
+              <figure class="step__shot step__shot--wide"><img src="/screens/A1_TRU_admin_dashboard.svg" alt="TRU admin dashboard with KPIs, a recent trips table, the fare matrix and a partner store coverage map" width="1280" height="800" loading="lazy"></figure>
+              <div class="step__text step__text--cols">
+                <div>
+                  <h3>Oversight for the Tricycle Regulation Unit</h3>
+                  <p>The web dashboard gives the TRU a live view of the whole system.</p>
+                </div>
+                <ul>
+                  <li><strong>At a glance:</strong> trips today, active drivers, partner stores and fare complaints.</li>
+                  <li><strong>Recent trips:</strong> each trip's code, route, driver body number and fare, plus whether it was booked in the <em>App</em> or at a <em>Store</em>.</li>
+                  <li><strong>Fare matrix:</strong> the TRU edits official rates (within-barangay, per km, full capacity, special-trip cap, night differential) in one place, and every screen uses them.</li>
+                  <li><strong>Partner store coverage:</strong> a map that shows which areas have a booking store.</li>
+                  <li>Separate pages for <strong>Drivers</strong>, <strong>Partner stores</strong>, <strong>Reports</strong> and <strong>Complaints</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW BOOKING FLOWS -->
+  <section class="section section--dark" id="how">
+    <div class="wrap">
+      <div class="section__head section__head--light">
+        <span class="eyebrow eyebrow--light">Booking without a smartphone</span>
+        <h2>From the store counter to the driver's phone</h2>
+        <p>Here is how a walk-in commuter gets a fair, recorded ride without owning a smartphone.</p>
+      </div>
+      <ol class="flow">
+        <li class="flow__item">
+          <span class="flow__num">1</span>
+          <h3>Walk in</h3>
+          <p>Lola Remy tells the storekeeper she's going to Centro 10 with one companion.</p>
+        </li>
+        <li class="flow__item">
+          <span class="flow__num">2</span>
+          <h3>Fare is computed</h3>
+          <p>The terminal applies the fare matrix: 2 passengers × ₱33 = <strong>₱66</strong>. Nobody has to guess.</p>
+        </li>
+        <li class="flow__item">
+          <span class="flow__num">3</span>
+          <h3>SMS to a driver</h3>
+          <p>The booking goes by SMS to Rodel (#1043), an available driver on the store's roster.</p>
+        </li>
+        <li class="flow__item">
+          <span class="flow__num">4</span>
+          <h3>Reply 1 to accept</h3>
+          <p>Rodel replies <kbd>1</kbd> on his keypad phone. The booking is confirmed with trip code BH-24-0921.</p>
+        </li>
+        <li class="flow__item">
+          <span class="flow__num">5</span>
+          <h3>Logged and synced</h3>
+          <p>The trip goes into the store log. If the store is offline, it waits in the queue and syncs later to the TRU dashboard.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FARES DEMO -->
+  <section class="section" id="fares">
+    <div class="wrap fares">
+      <div class="fares__copy">
+        <span class="eyebrow">Bounded fares</span>
+        <h2>The fare comes from the matrix, not from a guess</h2>
+        <p>Every fare in byaHERO comes from the City Fare Matrix, which the TRU maintains. Even a negotiated special trip has a hard ceiling.</p>
+        <ul class="checks">
+          <li><strong>Regular:</strong> the matrix rate per passenger.</li>
+          <li><strong>Full capacity:</strong> 5 × the regular fare, with no other passengers.</li>
+          <li><strong>Special trip:</strong> negotiated, but always between the minimum and the cap.</li>
+        </ul>
+        <p class="muted small">Amounts in this demo are sample values. The official rates come from the TRU fare matrix.</p>
+      </div>
+
+      <div class="calc" id="calc" aria-label="Fare demo">
+        <div class="calc__head">
+          <span>Fare demo</span>
+          <span class="chip chip--soft">Sample: Ugac Sur → Centro 10 · 3.4 km</span>
+        </div>
+        <fieldset class="calc__types">
+          <legend class="sr-only">Ride type</legend>
+          <label class="opt"><input type="radio" name="type" value="regular" checked><span><strong>Regular (shared)</strong><small>Per passenger</small></span></label>
+          <label class="opt"><input type="radio" name="type" value="full"><span><strong>Full capacity</strong><small>All 5 seats</small></span></label>
+          <label class="opt"><input type="radio" name="type" value="special"><span><strong>Special trip</strong><small>Negotiated</small></span></label>
+        </fieldset>
+
+        <div class="calc__row" data-show="regular">
+          <span id="pax-label">Passengers</span>
+          <div class="stepper" role="group" aria-labelledby="pax-label">
+            <button type="button" data-pax="-1" aria-label="Fewer passengers">−</button>
+            <output id="pax" aria-live="polite">1</output>
+            <button type="button" data-pax="1" aria-label="More passengers">+</button>
+          </div>
+        </div>
+
+        <div class="calc__row calc__row--col" data-show="special" hidden>
+          <label for="offer">Your offer</label>
+          <input type="range" id="offer" min="100" max="165" step="5" value="120">
+          <div class="range__ends"><span>₱100 min</span><span>₱165 cap</span></div>
+          <label class="ask" for="ask">Driver asks for: ₱ <input id="ask" type="number" inputmode="numeric" min="0" value="200"></label>
+          <p class="ask__msg" id="ask-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="calc__total">
+          <span id="total-label">Total fare</span>
+          <strong id="total" aria-live="polite">₱33</strong>
+        </div>
+        <p class="calc__note" id="calc-note">₱33 × 1 passenger, from the fare matrix.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section section--tint" id="features">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Features</span>
+        <h2>Everything in byaHERO</h2>
+      </div>
+      <div class="grid grid--3 features">
+        <article class="feature">
+          <h3>City Fare Matrix built in</h3>
+          <p>Every fare comes from one matrix that the TRU edits. Change a rate once and every app, store and SMS uses it.</p>
+        </article>
+        <article class="feature">
+          <h3>Three ride types</h3>
+          <p>Shared regular rides, full-capacity rides that book all five seats, and special trips with bounded negotiation.</p>
+        </article>
+        <article class="feature">
+          <h3>Bounded negotiation</h3>
+          <p>Offers and counter-offers can't leave the allowed range. Drivers can't charge above the cap.</p>
+        </article>
+        <article class="feature">
+          <h3>Offline-first</h3>
+          <p>The app and the store terminal keep working without a signal. Bookings queue locally and sync automatically.</p>
+        </article>
+        <article class="feature">
+          <h3>Partner sari-sari stores</h3>
+          <p>Neighbourhood stores serve as booking counters for commuters without smartphones, each with its own driver roster.</p>
+        </article>
+        <article class="feature">
+          <h3>SMS for keypad phones</h3>
+          <p>Drivers get bookings as text messages and reply 1 or 2. No smartphone or mobile data is needed.</p>
+        </article>
+        <article class="feature">
+          <h3>Assist chatbot</h3>
+          <p>An offline helper answers fare questions, explains how to report overcharging and lists emergency hotlines.</p>
+        </article>
+        <article class="feature">
+          <h3>Safety tools</h3>
+          <p>Driver name, body number and TRU registration, a shareable trip code, and an Emergency button on every ride.</p>
+        </article>
+        <article class="feature">
+          <h3>TRU oversight</h3>
+          <p>A web dashboard for trips, drivers, partner stores, fares, reports and complaints, all in one place.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STYLE / BOARD -->
+  <section class="section" id="design">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="eyebrow">Design</span>
+        <h2>One visual language across every screen</h2>
+        <p>Green stands for trust and the official fare. Amber marks tricycles and offline states, blue marks partner stores, and red is reserved for emergencies.</p>
+      </div>
+      <div class="design">
+        <button class="design__card" data-zoom="/screens/Style_guide.svg" data-alt="byaHERO style guide: colours, type, buttons, chips and icons">
+          <img src="/screens/Style_guide.svg" alt="byaHERO style guide: colours, type, buttons, chips and icons" width="760" height="520" loading="lazy">
+          <span>Style guide</span>
+        </button>
+        <button class="design__card" data-zoom="/screens/00_BiyaHero_full_board.svg" data-alt="Full board of all byaHERO screens">
+          <img src="/screens/00_BiyaHero_full_board.svg" alt="Full board of all byaHERO screens" loading="lazy">
+          <span>All screens on one board</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--tint" id="faq">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Common questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do I need a smartphone to use byaHERO?</summary>
+          <p>No. If you don't have one, go to any partner sari-sari store and the storekeeper will book for you. Drivers don't need a smartphone either: bookings reach them by SMS.</p>
+        </details>
+        <details>
+          <summary>What happens if there's no internet?</summary>
+          <p>The app and the store terminal are offline-first. Bookings are saved on the device, shown as "Queued", and sync automatically when a connection returns. Drivers get bookings by SMS, which doesn't need mobile data.</p>
+        </details>
+        <details>
+          <summary>How is the fare decided?</summary>
+          <p>From the City Fare Matrix that the Tricycle Regulation Unit maintains. Regular rides cost the matrix rate per passenger, full-capacity rides cost 5 × that rate, and special trips are negotiated within a minimum and maximum set by the matrix.</p>
+        </details>
+        <details>
+          <summary>Can a driver charge more than the app shows?</summary>
+          <p>No. Fares above the cap aren't allowed. If it happens, note the driver's body number (shown on the ride screen and in your trip history) and report it to the TRU. byaHERO Assist explains how.</p>
+        </details>
+        <details>
+          <summary>How do drivers accept a booking?</summary>
+          <p>They receive an SMS with the pickup, destination, number of passengers, fare and trip code, then reply <kbd>1</kbd> to accept or <kbd>2</kbd> to decline.</p>
+        </details>
+        <details>
+          <summary>How does byaHERO keep riders safe?</summary>
+          <p>Every ride shows the driver's name, body number and TRU registration, plus a trip code you can share with family. The Emergency button and hotline numbers are one tap away.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="wrap cta__inner">
+      <div>
+        <h2>Fair rides, for every commuter in Tuguegarao.</h2>
+        <p>byaHERO connects commuters, sari-sari stores, drivers and the TRU in one fair, offline-first system.</p>
+      </div>
+      <a class="btn btn--accent" href="#walkthrough">Walk through the app</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <a class="brand brand--light" href="#top"><img src="/favicon.svg" alt="" width="28" height="28"><span>byaHERO</span></a>
+    <p>Offline-first, store-based tricycle booking for Tuguegarao City. Screens show sample names, fares and counts.</p>
+    <a href="#top" class="footer__top">Back to top ↑</a>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screen preview">
+  <button class="lightbox__close" aria-label="Close preview">×</button>
+  <img id="lightbox-img" alt="">
+</dialog>
+</body>
+</html>
