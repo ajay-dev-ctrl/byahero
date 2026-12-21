@@ -29,7 +29,15 @@ Then open http://localhost:8000.
 
 The site is live at https://byahero-app.vercel.app (Vercel project `byahero-app`, Root Directory `biyahero-web`).
 
-**Automatic deploys:** pushing to `main` on GitHub deploys to production. Pushing any other branch or opening a pull request creates a preview deployment.
+**Automatic deploys:** the GitHub Actions workflow in [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) deploys every push to `main` to production, then checks that the live site responds. Each pull request gets a preview deployment, and the workflow posts the preview link as a comment on the PR. You can also start a deploy by hand from the repo's **Actions** tab (**Deploy to Vercel → Run workflow**).
+
+The workflow needs three repository secrets (**Settings → Secrets and variables → Actions**):
+
+| Secret | Value |
+|---|---|
+| `VERCEL_TOKEN` | A token from https://vercel.com/account/tokens |
+| `VERCEL_ORG_ID` | `orgId` from `.vercel/project.json` |
+| `VERCEL_PROJECT_ID` | `projectId` from `.vercel/project.json` |
 
 **Manual deploys with the CLI:** run these commands from the **repository root**, not from this folder, because the project's Root Directory is `biyahero-web`:
 
