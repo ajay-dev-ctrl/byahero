@@ -152,6 +152,25 @@ def ic_wifi_off(x, y, color):
              C(x, y + 6, 1.6, color), L(x - 9, y - 7, x + 9, y + 9, color, 1.8))
 
 
+# ------------------------------------------------------------------ logo
+# The official logo (logo.png next to this script) is embedded as a data URI so
+# every SVG stays self-contained: it shows in browsers and imports into Figma.
+import base64
+_LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'logo.png')
+_LOGO_URI = 'data:image/png;base64,' + base64.b64encode(open(_LOGO, 'rb').read()).decode('ascii')
+
+
+def logo(x, y, size, badge=None):
+    """Official byaHERO logo with its top-left corner at (x, y). badge: fill colour
+    of a circle drawn behind it, for backgrounds the green pin would blend into."""
+    kids = [C(x + size / 2, y + size / 2, size / 2, badge)] if badge else []
+    inset = size * 0.1 if badge else 0
+    s = size - 2 * inset
+    kids.append('<image x="%g" y="%g" width="%g" height="%g" preserveAspectRatio="xMidYMid meet" '
+                'xlink:href="%s"/>' % (x + inset, y + inset, s, s, _LOGO_URI))
+    return G('Logo / byaHERO', *kids)
+
+
 # ------------------------------------------------------------------ components
 def status_bar(w=PHONE_W, dark=False):
     c = T['white'] if dark else T['ink']
@@ -269,7 +288,7 @@ def add(role, name, markup, w=PHONE_W, h=PHONE_H):
 def c1():
     k = [R(0, 0, PHONE_W, 430, T['primary'], id_='Hero bg'),
          status_bar(dark=True),
-         G('Logo', C(PHONE_W / 2, 170, 54, T['accent']), ic_trike(PHONE_W / 2 + 2, 170, T['white'])),
+         logo(PHONE_W / 2 - 66, 90, 132, badge=T['white']),
          X(PHONE_W / 2, 270, 'byaHERO', 34, 800, T['white'], 'middle', id_='App name'),
          X(PHONE_W / 2, 300, 'Fair tricycle rides in Tuguegarao City', 14, 500, '#CDEDE5', 'middle', id_='Tagline'),
          X(PHONE_W / 2, 360, 'Fares follow the City Fare Matrix', 13, 400, '#CDEDE5', 'middle'),
@@ -512,7 +531,7 @@ def a1():
     nav = ['Dashboard', 'Trips', 'Drivers', 'Partner stores', 'Fare matrix', 'Reports', 'Complaints']
     k = [R(0, 0, W, H, T['bg'], id_='Background'),
          G('Sidebar', R(0, 0, 240, H, T['ink']),
-           G('Logo', C(44, 44, 18, T['accent']), ic_trike(45, 44, T['white']), X(72, 50, 'byaHERO  TRU', 17, 800, T['white'])),
+           G('Logo', logo(18, 22, 46), X(68, 51, 'byaHERO  TRU', 17, 800, T['white'])),
            *[G('Nav / %s' % n, R(16, 96 + i * 44, 208, 36, T['primary'] if i == 0 else 'none', 8),
                X(32, 119 + i * 44, n, 14, 600 if i == 0 else 500, T['white'] if i == 0 else '#94A3B8')) for i, n in enumerate(nav)]),
          G('Top bar', R(240, 0, W - 240, 72, T['white']), L(240, 72, W, 72, T['line']),
@@ -565,7 +584,8 @@ def a1():
 def style_guide():
     W, H = 760, 520
     k = [R(0, 0, W, H, T['white'], 20, T['line'], 1, id_='Background'),
-         X(32, 52, 'byaHERO style guide', 24, 800), X(32, 76, 'Colours, type and components used on every screen.', 13, 500, T['muted'])]
+         X(32, 52, 'byaHERO style guide', 24, 800), X(32, 76, 'Colours, type and components used on every screen.', 13, 500, T['muted']),
+         logo(W - 96, 16, 72)]
     sw = [('Primary', 'primary'), ('Primary dark', 'primary_dark'), ('Accent', 'accent'), ('Ink', 'ink'),
           ('Muted', 'muted'), ('Info', 'info'), ('Danger', 'danger'), ('Background', 'bg')]
     for i, (n, key) in enumerate(sw):
@@ -591,7 +611,7 @@ for f in (c1, c2, c3, c4, c5, c6, c7, s1, s2, d1, a1, style_guide):
 
 # ================================================================== write files
 def svg_doc(w, h, body):
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d">%s</svg>' % (w, h, w, h, body))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="%d" height="%d" viewBox="0 0 %d %d">%s</svg>' % (w, h, w, h, body))
 
 
 for role, name, markup, w, h in screens:
