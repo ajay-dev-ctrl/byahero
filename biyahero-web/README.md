@@ -27,23 +27,19 @@ Then open http://localhost:8000.
 
 ## Deploy to Vercel
 
-**Option A: Vercel CLI**
+The site is live at https://byahero-app.vercel.app (Vercel project `byahero-app`, Root Directory `biyahero-web`).
+
+**Automatic deploys:** pushing to `main` on GitHub deploys to production. Pushing any other branch or opening a pull request creates a preview deployment.
+
+**Manual deploys with the CLI:** run these commands from the **repository root**, not from this folder, because the project's Root Directory is `biyahero-web`:
 
 ```
 npm i -g vercel
 vercel login
+vercel link     # once, choose the byahero-app project
 vercel          # preview deployment
 vercel --prod   # production
 ```
-
-Run these commands from the `biyahero-web` folder. When the CLI asks about settings, accept the defaults, because `vercel.json` already sets them.
-
-**Option B: from GitHub**
-
-1. Push `biyahero-web` to a GitHub repository.
-2. At vercel.com, select **Add New → Project** and import the repository.
-3. If the repository contains more than this folder, set **Root Directory** to `biyahero-web`.
-4. Set **Framework Preset** to **Other**, then select **Deploy**.
 
 ## Updating the screens
 
